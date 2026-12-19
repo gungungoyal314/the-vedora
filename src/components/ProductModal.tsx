@@ -58,7 +58,7 @@ export function ProductModal({
         </button>
 
         <div className="lg:col-span-6 vedora-sandstone-bg p-6 sm:p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#C59B43]/25">
-          <div className="aspect-[4/3] w-full rounded-t-[72px] rounded-b-xl overflow-hidden shadow-sm border border-[#C59B43]/35">
+          <div className="aspect-[4/5] max-h-[460px] w-full rounded-t-[72px] rounded-b-xl overflow-hidden shadow-sm border border-[#C59B43]/35 bg-[#EFE5CE]">
             <ProductImage product={product} />
           </div>
           <div className="mt-6 pt-5 border-t border-[#1C1817]/10">

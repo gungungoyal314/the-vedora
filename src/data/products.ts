@@ -9,12 +9,12 @@ export const QUALITY_PILLARS: string[] = [
 ];
 
 const JAR_IMAGES = {
-  periPeri: '/src/assets/images/jar_peri_peri_custom_1797683708343.jpg',
-  pinkSaltPepper: '/src/assets/images/jar_pink_salt_pepper_custom_1797683711758.jpg',
-  butterCheese: '/src/assets/images/jar_butter_cheese_custom_1797683710364.jpg',
-  pudina: '/src/assets/images/jar_pudina_custom_1797683714692.jpg',
-  barbecue: '/src/assets/images/jar_barbecue_custom_1797683714744.jpg',
-  creamOnion: '/src/assets/images/jar_cream_onion_custom_1797683717517.jpg',
+  periPeri: '/src/assets/images/jar_tall_peri_peri_1797686329036.jpg',
+  pinkSaltPepper: '/src/assets/images/jar_tall_pink_salt_pepper_1797686327389.jpg',
+  butterCheese: '/src/assets/images/jar_tall_butter_cheese_1797686330091.jpg',
+  pudina: '/src/assets/images/jar_tall_pudina_1797686332588.jpg',
+  barbecue: '/src/assets/images/jar_tall_barbecue_1797686332609.jpg',
+  creamOnion: '/src/assets/images/jar_tall_cream_onion_1797686335248.jpg',
 };
 
 export const PRODUCTS: Product[] = [
@@ -350,6 +350,44 @@ export const PRODUCTS: Product[] = [
       { label: 'Avg Energy', per80gJar: '329 kcal / jar', per30gServe: '123 kcal' },
       { label: 'Avg Protein', per80gJar: '7.7 g / jar', per30gServe: '2.9 g' },
       { label: 'Dietary Fibre', per80gJar: '6.8 g / jar', per30gServe: '2.5 g' },
+      { label: 'Trans Fat', per80gJar: '0.0 g', per30gServe: '0.0 g' },
+    ],
+  },
+  {
+    id: 'party-quad-combo',
+    slug: 'party-quad-combo',
+    name: 'Party & Movie Night 4-Jar Box',
+    subtitle: 'Peri Peri · Barbecue · Butter Cheese · Cream & Onion',
+    shortDescription:
+      'A crowd-pleasing mix of bold spice, smoky barbecue, golden cheddar, and creamy herbs—ideal for movie nights and weekend hosting.',
+    tastingNotes:
+      'Balances fiery Peri Peri and tangy Barbecue with rich Butter Cheese and cool Cream & Onion.',
+    weightGrams: 320,
+    weightLabel: '4 x 80g Jars',
+    mrpInr: 1200,
+    offerPriceInr: 999,
+    category: 'combo',
+    categoryLabel: 'Value Combos',
+    spiceLevel: 3,
+    crunchProfile: '4 Full-Size Jars',
+    roastingMethod: 'Slow-Roasted in Olive Oil',
+    shelfLife: '6 Months (Airtight PET Jars)',
+    ingredients:
+      'Includes four individual sealed 80g jars: Peri Peri, Barbecue, Butter Cheese, and Cream & Onion. All Gluten Free, No Palm Oil, and Zero Preservatives.',
+    imageUrl: JAR_IMAGES.barbecue,
+    comboImages: [
+      JAR_IMAGES.periPeri,
+      JAR_IMAGES.barbecue,
+      JAR_IMAGES.butterCheese,
+      JAR_IMAGES.creamOnion,
+    ],
+    tagText: 'Party Pack',
+    accentHex: '#6B0F1A',
+    nutrition: [
+      { label: 'Pack Weight', per80gJar: '320 g total', per30gServe: '4 × 80g' },
+      { label: 'Avg Energy', per80gJar: '338 kcal / jar', per30gServe: '127 kcal' },
+      { label: 'Avg Protein', per80gJar: '7.6 g / jar', per30gServe: '2.9 g' },
+      { label: 'Dietary Fibre', per80gJar: '6.5 g / jar', per30gServe: '2.4 g' },
       { label: 'Trans Fat', per80gJar: '0.0 g', per30gServe: '0.0 g' },
     ],
   },

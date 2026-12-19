@@ -310,7 +310,7 @@ function Storefront() {
               <div className="lg:col-span-6 bg-[#2A050A]/85 rounded-t-[110px] sm:rounded-t-[135px] rounded-b-2xl p-5 sm:p-7 flex flex-col justify-between border border-[#C59B43]/45 shadow-2xl">
                 <div
                   onClick={() => setSelectedProduct(activeHeroProduct)}
-                  className="aspect-[4/3] w-full rounded-t-[92px] sm:rounded-t-[114px] rounded-b-xl overflow-hidden cursor-pointer group border border-[#C59B43]/30"
+                  className="aspect-[4/5] max-h-[420px] w-full rounded-t-[92px] sm:rounded-t-[114px] rounded-b-xl overflow-hidden cursor-pointer group border border-[#C59B43]/30 bg-[#EFE5CE]"
                 >
                   <ProductImage product={activeHeroProduct} />
                 </div>
@@ -424,7 +424,7 @@ function Storefront() {
                       <button
                         type="button"
                         onClick={() => setSelectedProduct(product)}
-                        className="w-full aspect-[4/3] block overflow-hidden rounded-t-xl rounded-b-md text-left cursor-pointer border border-[#C59B43]/20 focus-visible:outline-2 focus-visible:outline-[#5C0A14]"
+                        className="w-full aspect-[4/5] block overflow-hidden rounded-t-xl rounded-b-md text-left cursor-pointer border border-[#C59B43]/20 bg-[#EFE5CE] focus-visible:outline-2 focus-visible:outline-[#5C0A14]"
                       >
                         <ProductImage product={product} />
                       </button>

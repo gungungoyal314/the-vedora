@@ -233,7 +233,7 @@ export function CartDrawer({
                   <div className="divide-y divide-[#1C1817]/10">
                     {cart.map(({ product, qty }) => (
                       <div key={product.id} className="py-4 flex gap-4">
-                        <div className="w-24 aspect-[4/3] rounded-lg overflow-hidden shrink-0">
+                        <div className="w-20 aspect-[3/4] rounded-lg overflow-hidden shrink-0 bg-[#EFE5CE]">
                           <ProductImage product={product} />
                         </div>
                         <div className="flex-1 min-w-0">
@@ -302,7 +302,7 @@ export function CartDrawer({
                             key={item.id}
                             className="p-2.5 rounded-xl bg-white border border-[#1C1817]/10 flex items-center gap-3"
                           >
-                            <div className="w-14 aspect-[4/3] rounded-md overflow-hidden shrink-0">
+                            <div className="w-12 aspect-[3/4] rounded-md overflow-hidden shrink-0 bg-[#EFE5CE]">
                               <ProductImage product={item} />
                             </div>
                             <div className="min-w-0 flex-1">

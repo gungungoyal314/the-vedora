@@ -13,19 +13,19 @@ export function ProductImage({
   if (product.comboImages && product.comboImages.length === 2 && !hasError) {
     return (
       <div
-        className={`relative w-full h-full bg-[#F2ECE1] overflow-hidden grid grid-cols-2 gap-1.5 p-2 ${className}`}
+        className={`relative w-full h-full bg-[#EFE5CE] overflow-hidden grid grid-cols-2 gap-1 p-2 ${className}`}
       >
         {product.comboImages.map((src, idx) => (
           <div
             key={src + idx}
-            className="relative w-full h-full overflow-hidden rounded-md bg-[#FAF8F4]"
+            className="relative w-full h-full overflow-hidden rounded-md bg-[#EFE5CE] flex items-center justify-center"
           >
             <img
               src={src}
               alt={`${product.name} jar ${idx + 1}`}
               referrerPolicy="no-referrer"
               onError={() => setHasError(true)}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain object-center"
             />
           </div>
         ))}
@@ -37,19 +37,19 @@ export function ProductImage({
     const fourImages = product.comboImages.slice(0, 4);
     return (
       <div
-        className={`relative w-full h-full bg-[#F2ECE1] overflow-hidden grid grid-cols-2 grid-rows-2 gap-1 p-2 ${className}`}
+        className={`relative w-full h-full bg-[#EFE5CE] overflow-hidden grid grid-cols-2 grid-rows-2 gap-1 p-1.5 ${className}`}
       >
         {fourImages.map((src, idx) => (
           <div
             key={src + idx}
-            className="relative w-full h-full overflow-hidden rounded-md bg-[#FAF8F4]"
+            className="relative w-full h-full overflow-hidden rounded-md bg-[#EFE5CE] flex items-center justify-center"
           >
             <img
               src={src}
               alt={`${product.name} jar ${idx + 1}`}
               referrerPolicy="no-referrer"
               onError={() => setHasError(true)}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain object-center"
             />
           </div>
         ))}
@@ -79,13 +79,15 @@ export function ProductImage({
   }
 
   return (
-    <div className={`relative w-full h-full bg-[#F2ECE1] overflow-hidden ${className}`}>
+    <div
+      className={`relative w-full h-full bg-[#EFE5CE] overflow-hidden flex items-center justify-center ${className}`}
+    >
       <img
         src={product.imageUrl}
         alt={`THE VEDORA ${product.name} ${product.weightLabel}`}
         referrerPolicy="no-referrer"
         onError={() => setHasError(true)}
-        className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+        className="w-full h-full object-contain object-center transition-transform duration-300 ease-out group-hover:scale-[1.03]"
       />
     </div>
   );
