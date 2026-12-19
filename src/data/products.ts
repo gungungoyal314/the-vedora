@@ -474,3 +474,36 @@ export const BRAND_CONTACT = {
   instagramUrl: 'https://www.instagram.com/the_vedora_/',
   location: 'Jaipur, Rajasthan',
 };
+
+export function buildWhatsAppOrderUrl(order: {
+  orderNumber: string;
+  customerName: string;
+  customerPhone: string;
+  customerEmail: string;
+  shippingAddress: string;
+  city: string;
+  state: string;
+  pincode: string;
+  paymentMethod: string;
+  paymentRef: string;
+  itemsSummary: string[];
+  grandTotalInr: number;
+}): string {
+  const lines = [
+    `*New Order — THE VEDORA*`,
+    `Order ID: #${order.orderNumber}`,
+    ``,
+    `*Items Ordered:*`,
+    ...order.itemsSummary.map((item) => `• ${item}`),
+    ``,
+    `*Total Payable:* ₹${order.grandTotalInr} (incl. ₹49 shipping)`,
+    `*Payment Mode:* ${order.paymentMethod.toUpperCase()} (${order.paymentRef})`,
+    ``,
+    `*Customer Details:*`,
+    `Name: ${order.customerName}`,
+    `Phone: +91 ${order.customerPhone}`,
+    `Email: ${order.customerEmail}`,
+    `Address: ${order.shippingAddress}, ${order.city}, ${order.state} - ${order.pincode}`,
+  ];
+  return `https://wa.me/91${BRAND_CONTACT.phoneRaw}?text=${encodeURIComponent(lines.join('\n'))}`;
+}

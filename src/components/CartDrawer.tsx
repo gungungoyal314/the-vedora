@@ -6,15 +6,15 @@ import {
   CheckCircle2,
   CreditCard,
   Lock,
+  MessageCircle,
   Minus,
   Plus,
-  QrCode,
   ShoppingBag,
   Smartphone,
   Trash2,
   X,
 } from 'lucide-react';
-import { PRODUCTS } from '../data/products';
+import { BRAND_CONTACT, PRODUCTS, buildWhatsAppOrderUrl } from '../data/products';
 import type { CartItem, OrderRecord, Product } from '../types';
 import { ProductImage } from './Ornaments';
 
@@ -75,7 +75,8 @@ export function CartDrawer({
     (p) => p.category !== 'combo' && !cart.some((c) => c.product.id === p.id)
   ).slice(0, 2);
 
-  function finalizeOrder(paymentRef: string) {
+  function finalizeOrder(paymentRef: string, methodOverride?: PaymentMethod) {
+    const resolvedMethod = methodOverride ?? paymentMethod;
     const orderNum = `VED-${Math.floor(100000 + Math.random() * 900000)}`;
     const order: OrderRecord = {
       id: orderNum,
@@ -87,8 +88,8 @@ export function CartDrawer({
       city: city.trim(),
       state: stateName.trim(),
       pincode: pincode.replace(/\D/g, ''),
-      paymentMethod,
-      paymentStatus: paymentMethod === 'cod' ? 'cod_pending' : 'paid',
+      paymentMethod: resolvedMethod,
+      paymentStatus: resolvedMethod === 'cod' ? 'cod_pending' : 'paid',
       paymentRef,
       orderStatus: 'confirmed',
       itemsSummary: cart.map(
@@ -153,7 +154,9 @@ export function CartDrawer({
 
     const detail =
       paymentMethod === 'upi'
-        ? upiId.trim() || 'UPI QR Scan'
+        ? upiId.trim()
+          ? `UPI UTR: ${upiId.trim()}`
+          : 'UPI QR Scan'
         : selectedBank;
     setSubmitting(true);
     window.setTimeout(() => {
@@ -443,8 +446,8 @@ export function CartDrawer({
                   {[
                     {
                       id: 'upi' as const,
-                      title: 'UPI (GPay, PhonePe, Paytm, BHIM)',
-                      desc: 'Instant QR scan or UPI ID verification',
+                      title: 'UPI QR Scan (GPay, PhonePe, Paytm)',
+                      desc: 'Scan Archana Enterprises QR & pay directly',
                       icon: Smartphone,
                     },
                     {
@@ -538,33 +541,50 @@ export function CartDrawer({
 
               {paymentMethod === 'upi' && (
                 <div className="p-5 rounded-xl bg-white border border-[#1C1817]/12 space-y-4">
-                  <div className="flex items-center gap-4">
-                    <div className="w-24 h-24 rounded-lg bg-[#FAF8F4] border border-[#1C1817]/15 flex flex-col items-center justify-center shrink-0">
-                      <QrCode className="w-14 h-14 text-[#1C1817]" />
-                      <span className="text-[10px] font-medium text-[#655B56] mt-1">
-                        Scan UPI QR
-                      </span>
-                    </div>
-                    <div>
-                      <h4 className="text-sm font-semibold text-[#1C1817]">
-                        Pay instantly via any UPI App
-                      </h4>
-                      <p className="text-xs text-[#655B56] mt-1 leading-relaxed">
-                        Scan with Google Pay, PhonePe, or Paytm, or enter your UPI ID below to approve ₹{grandTotal}.
-                      </p>
+                  <div className="text-center space-y-1">
+                    <h4 className="text-sm font-semibold text-[#1C1817]">
+                      Scan & Pay ₹{grandTotal} via Any UPI App
+                    </h4>
+                    <p className="text-xs text-[#655B56]">
+                      Merchant: <strong className="text-[#1C1817]">Archana Enterprises</strong> · HDFC Bank PayZapp
+                    </p>
+                  </div>
+                  <div className="flex justify-center">
+                    <div className="bg-[#FAF8F4] p-2 rounded-2xl border border-[#C59B43]/35 shadow-sm max-w-[270px] w-full">
+                      <img
+                        src="/assets/aistudio/vedora_upi_qr.jpg"
+                        alt="Archana Enterprises HDFC Bank PayZapp UPI QR Code"
+                        referrerPolicy="no-referrer"
+                        className="w-full h-auto rounded-xl object-contain"
+                      />
                     </div>
                   </div>
+                  <p className="text-[11px] text-center text-[#655B56] leading-relaxed">
+                    Google Pay, PhonePe, Paytm ya BHIM se upar wala QR scan karke payment karein, phir niche confirmation button dabayein.
+                  </p>
                   <div>
                     <label className="block text-xs font-medium text-[#655B56] mb-1">
-                      UPI ID (Optional if paying via QR)
+                      UPI Transaction ID / UTR Number (Optional)
                     </label>
                     <input
                       type="text"
                       value={upiId}
                       onChange={(e) => setUpiId(e.target.value)}
-                      placeholder="yourname@okaxis"
-                      className="w-full px-3 py-2.5 text-sm bg-[#FAF8F4] border border-[#1C1817]/15 rounded-lg focus:outline-none focus:border-[#6B0F1A]"
+                      placeholder="e.g., 432198765432"
+                      className="w-full px-3 py-2.5 text-sm bg-[#FAF8F4] border border-[#1C1817]/15 rounded-lg tabular-nums focus:outline-none focus:border-[#6B0F1A]"
                     />
+                  </div>
+                  <div className="pt-2 border-t border-[#1C1817]/10 text-center">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPaymentMethod('cod');
+                        finalizeOrder('Cash on Delivery', 'cod');
+                      }}
+                      className="text-xs font-semibold text-[#5C0A14] hover:underline cursor-pointer"
+                    >
+                      Or choose Cash on Delivery (COD) instead
+                    </button>
                   </div>
                 </div>
               )}
@@ -671,6 +691,9 @@ export function CartDrawer({
                   Fresh small-batch jars are being prepared for dispatch to{' '}
                   {confirmedOrder.city}, {confirmedOrder.state}.
                 </p>
+                <p className="text-xs text-[#1F512E] font-medium mt-2">
+                  Tap below to send your complete order details on WhatsApp ({BRAND_CONTACT.phoneDisplay}).
+                </p>
               </div>
               <div className="p-5 rounded-xl bg-white border border-[#1C1817]/10 space-y-3 text-xs">
                 <div className="flex justify-between">
@@ -717,6 +740,15 @@ export function CartDrawer({
                   </span>
                 </div>
               </div>
+              <a
+                href={buildWhatsAppOrderUrl(confirmedOrder)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-3.5 px-4 bg-[#1F512E] text-white text-sm font-semibold rounded-lg hover:bg-[#163D22] transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap shadow-sm"
+              >
+                <MessageCircle className="w-4 h-4 shrink-0" />
+                Send Order on WhatsApp
+              </a>
               <button
                 type="button"
                 onClick={() => {
@@ -772,7 +804,9 @@ export function CartDrawer({
                   ? 'Preparing Secure Checkout...'
                   : paymentMethod === 'cod'
                     ? `Confirm COD Order · ₹${grandTotal}`
-                    : `Pay ₹${grandTotal} Securely`}
+                    : paymentMethod === 'upi'
+                      ? `Proceed to Scan QR · ₹${grandTotal}`
+                      : `Pay ₹${grandTotal} Securely`}
               </button>
             )}
             {step === 'gateway' && (
@@ -784,7 +818,9 @@ export function CartDrawer({
               >
                 {submitting
                   ? 'Verifying Transaction...'
-                  : `Authorize & Complete Payment · ₹${grandTotal}`}
+                  : paymentMethod === 'upi'
+                    ? `I Have Paid · Confirm Order (₹${grandTotal})`
+                    : `Authorize & Complete Payment · ₹${grandTotal}`}
               </button>
             )}
           </div>

@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
-import { CheckCircle2, Package, Search, X } from 'lucide-react';
+import { CheckCircle2, MessageCircle, Package, Search, X } from 'lucide-react';
+import { buildWhatsAppOrderUrl } from '../data/products';
 import type { OrderRecord } from '../types';
 
 export function TrackOrderModal({
@@ -129,10 +130,21 @@ export function TrackOrderModal({
                 </p>
               ))}
             </div>
-            <p className="font-semibold text-[#1C1817] tabular-nums pt-1">
-              Total Paid / Payable: ₹{foundOrder.grandTotalInr} (
-              {foundOrder.paymentMethod.toUpperCase()})
-            </p>
+            <div className="pt-2 border-t border-[#1C1817]/10 flex items-center justify-between gap-2">
+              <p className="font-semibold text-[#1C1817] tabular-nums">
+                Total Paid / Payable: ₹{foundOrder.grandTotalInr} (
+                {foundOrder.paymentMethod.toUpperCase()})
+              </p>
+              <a
+                href={buildWhatsAppOrderUrl(foundOrder)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1F512E] hover:underline whitespace-nowrap shrink-0"
+              >
+                <MessageCircle className="w-3.5 h-3.5" />
+                Send on WhatsApp
+              </a>
+            </div>
           </div>
         )}
 
@@ -170,10 +182,19 @@ export function TrackOrderModal({
                       </p>
                     ))}
                   </div>
-                  <div className="pt-2 border-t border-[#1C1817]/10 flex items-center justify-between">
+                  <div className="pt-2 border-t border-[#1C1817]/10 flex items-center justify-between gap-2">
                     <span className="font-semibold text-[#1C1817] tabular-nums">
                       ₹{order.grandTotalInr}
                     </span>
+                    <a
+                      href={buildWhatsAppOrderUrl(order)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1F512E] hover:underline whitespace-nowrap shrink-0"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5" />
+                      Send on WhatsApp
+                    </a>
                   </div>
                 </div>
               ))}
