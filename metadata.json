@@ -1,0 +1,6 @@
+{
+  "name": "THE VEDORA — A Taste of Luxury",
+  "description": "Shop THE VEDORA slow-roasted 80g gourmet makhana jars in Peri Peri, Pink Salt & Pepper, Butter Cheese, Pudina, Barbecue, and Cream & Onion at ₹270.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
